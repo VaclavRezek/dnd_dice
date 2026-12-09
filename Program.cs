@@ -18,9 +18,9 @@ public class Dice
         int diceSidesInt = 0;
         bool success = int.TryParse(input, out diceNumberInt);
 
-        if (!success)
+        if (!success || diceNumberInt <= 0)
         {
-            Console.WriteLine(input + " is not an integer. Please start the program again.");
+            Console.WriteLine(input + " is not a valid input. Please start the program again.");
             run = false;
             Console.ReadLine();
             return;
@@ -30,9 +30,9 @@ public class Dice
         input = Console.ReadLine();
         success = int.TryParse(input, out diceSidesInt);
 
-        if (!success && run) 
+        if ((!success && run) || diceSidesInt <= 0) 
         {
-            Console.WriteLine(input + " is not an integer. Please start the program again.");
+            Console.WriteLine(input + " is not a valid input. Please start the program again.");
             run = false;
             Console.ReadLine();
             return;
