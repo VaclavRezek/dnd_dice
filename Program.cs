@@ -17,36 +17,34 @@ public class Dice
         int diceSidesInt = 0;
         bool success = int.TryParse(input, out diceNumberInt);
 
-        if (success == false)
+        if (!success)
         {
             Console.WriteLine(input + " is not an integer. Please start the program again.");
             run = false;
+            Console.ReadLine();
+            return;
         }
-        else
-        {
+        
             Console.Write("Now please select, how many sides does your die have: ");
             input = Console.ReadLine();
             success = int.TryParse(input, out diceSidesInt);
-        }
-        
 
-        if (success == false && run == true) 
+        if (!success&& run) 
         {
             Console.WriteLine(input + " is not an integer. Please start the program again.");
             run = false;
+            Console.ReadLine();
+            return;
         }
-        else if (run == true)
-        {
             Console.Write("Do you want to see separate rolls? (y / n): ");
             string? seeDiceStr = Console.ReadLine();
 
             if (seeDiceStr == "y")
             {
                 seeDice = true;
-            }        
-        }
+            }
 
-        if (run == true)
+        if (run)
         {
             Console.WriteLine("Rolling " + diceNumberInt + "d" + diceSidesInt);
             Console.WriteLine("---------------");
@@ -56,19 +54,19 @@ public class Dice
         for (int x = diceNumberInt; x > 0; x--)
         {
             int dice = rnd.Next(1, diceUpperBound);
-            if (seeDice == true)
+            if (seeDice)
             {
                 Console.WriteLine(dice);   
             }
             value += dice;
         }
 
-        if (seeDice == true)
+        if (seeDice)
         {
             Console.WriteLine("---------------");
         }
         
-        if (run == true)
+        if (run)
         {
             Console.WriteLine("You rolled: " + value);
             // Console.WriteLine(value);}
